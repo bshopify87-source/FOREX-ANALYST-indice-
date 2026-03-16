@@ -1,0 +1,1734 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Journal d'Analyse Mensuelle — Forex</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Lato:ital,wght@0,300;0,400;0,700;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:    #080e1c;
+  --navy2:   #0f1828;
+  --navy3:   #162035;
+  --gold:    #c9a84c;
+  --gold-l:  #f0d080;
+  --gold-d:  #9a7a2e;
+  --silver:  #8fa0b8;
+  --cream:   #f4edd8;
+  --cream2:  #e8dfc4;
+  --green:   #1d8a52;
+  --green-l: #d0f0e0;
+  --red:     #b83030;
+  --red-l:   #fad8d8;
+  --blue:    #2a6dba;
+  --blue-l:  #d0e4fa;
+  --orange:  #c87820;
+  --border:  rgba(201,168,76,0.22);
+  --border2: rgba(201,168,76,0.08);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  background: var(--navy);
+  color: var(--cream);
+  font-family: 'Lato', sans-serif;
+  font-weight: 300;
+  min-height: 100vh;
+  background-image:
+    radial-gradient(ellipse at 15% 0%, rgba(201,168,76,0.06) 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 100%, rgba(42,109,186,0.07) 0%, transparent 55%);
+}
+
+/* ── HEADER ── */
+.app-header {
+  background: linear-gradient(180deg, #050a14 0%, var(--navy2) 100%);
+  border-bottom: 1px solid var(--border);
+  padding: 0 28px;
+  display: flex; align-items: center; gap: 0;
+  height: 58px;
+  position: sticky; top: 0; z-index: 200;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.5);
+}
+.logo {
+  font-family: 'Cinzel', serif;
+  font-size: 1rem;
+  color: var(--gold-l);
+  letter-spacing: 2px;
+  flex: 0 0 auto;
+  margin-right: 28px;
+}
+.logo span { color: var(--silver); font-size: 0.7rem; display:block; letter-spacing:3px; font-family:'Lato',sans-serif; font-weight:300; margin-top:1px; }
+.header-controls { display:flex; align-items:center; gap:10px; flex:1; flex-wrap:wrap; }
+.ctrl-label { font-size:0.7rem; color:var(--silver); letter-spacing:1.5px; text-transform:uppercase; white-space:nowrap; }
+.ctrl-select {
+  background: rgba(255,255,255,0.05); border: 1px solid var(--border);
+  border-radius: 6px; color: var(--cream); padding: 6px 12px;
+  font-family: 'Lato', sans-serif; font-size: 0.82rem; cursor: pointer;
+  transition: border-color 0.2s;
+}
+.ctrl-select:focus { outline:none; border-color: var(--gold); }
+.ctrl-sep { width:1px; height:24px; background:var(--border); margin:0 6px; }
+.btn-new {
+  margin-left: auto;
+  padding: 7px 18px; background: var(--gold); color: var(--navy);
+  border: none; border-radius: 6px; font-family:'Cinzel',serif;
+  font-size: 0.75rem; letter-spacing:1px; cursor: pointer; font-weight:600;
+  transition: all 0.2s; white-space:nowrap;
+}
+.btn-new:hover { background: var(--gold-l); transform:translateY(-1px); }
+
+/* ── MAIN LAYOUT ── */
+.main { max-width: 1340px; margin: 0 auto; padding: 24px 20px 60px; }
+
+/* ── PAIR SELECTOR ── */
+.pair-tabs {
+  display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px;
+  padding: 16px 20px; background: var(--navy2);
+  border: 1px solid var(--border); border-radius: 14px;
+}
+.pair-tab {
+  padding: 8px 18px; border: 1px solid var(--border);
+  border-radius: 24px; background: transparent;
+  color: rgba(244,237,216,0.5); font-family:'Lato',sans-serif;
+  font-size: 0.82rem; font-weight:700; cursor:pointer; transition:all 0.25s;
+  letter-spacing: 0.5px;
+}
+.pair-tab:hover { border-color: var(--gold-d); color: var(--cream); }
+.pair-tab.active {
+  background: linear-gradient(135deg, rgba(201,168,76,0.18), rgba(201,168,76,0.08));
+  border-color: var(--gold); color: var(--gold-l);
+  box-shadow: 0 0 12px rgba(201,168,76,0.15);
+}
+
+/* ── PAGE HEADER ── */
+.analysis-header {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  margin-bottom: 28px; gap: 20px; flex-wrap: wrap;
+}
+.analysis-title { font-family:'Cinzel',serif; font-size:1.6rem; color:var(--gold-l); letter-spacing:2px; }
+.analysis-subtitle { font-size:0.82rem; color:var(--silver); margin-top:4px; letter-spacing:0.5px; }
+.analysis-meta { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+.meta-badge {
+  padding: 5px 14px; border-radius: 20px; font-size:0.72rem; font-weight:700;
+  letter-spacing:1px; text-transform:uppercase;
+}
+.meta-bull { background:var(--green-l); color:var(--green); }
+.meta-bear { background:var(--red-l); color:var(--red); }
+.meta-neut { background:var(--blue-l); color:var(--blue); }
+.meta-wait { background:rgba(200,120,32,0.15); color:var(--orange); border:1px solid rgba(200,120,32,0.3); }
+
+/* ── TIMEFRAME SECTION ── */
+.tf-section {
+  margin-bottom: 28px;
+  background: var(--navy2);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.tf-header {
+  display: flex; align-items: center; gap: 14px;
+  padding: 14px 22px;
+  background: linear-gradient(90deg, rgba(201,168,76,0.1) 0%, transparent 100%);
+  border-bottom: 1px solid var(--border);
+  cursor: pointer; user-select:none;
+  transition: background 0.2s;
+}
+.tf-header:hover { background: linear-gradient(90deg, rgba(201,168,76,0.15) 0%, transparent 100%); }
+.tf-badge {
+  font-family:'Cinzel',serif; font-size:0.85rem; font-weight:700;
+  color: var(--navy); padding: 4px 14px; border-radius:6px; letter-spacing:1px;
+}
+.tf-weekly .tf-badge { background: var(--gold); }
+.tf-daily  .tf-badge { background: var(--silver); color:var(--navy2); }
+.tf-h4     .tf-badge { background: var(--blue); color:white; }
+.tf-h1     .tf-badge { background: var(--green); color:white; }
+
+.tf-title { font-family:'Cinzel',serif; font-size:0.9rem; color:var(--cream); letter-spacing:1px; flex:1; }
+.tf-toggle { color:var(--silver); font-size:0.8rem; transition:transform 0.3s; }
+.tf-toggle.open { transform:rotate(180deg); }
+.tf-body { padding: 20px 22px; }
+.tf-body.collapsed { display:none; }
+
+/* ── NOTES AREA ── */
+.notes-row { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:20px; }
+@media(max-width:700px) { .notes-row { grid-template-columns:1fr; } }
+
+.note-block { display:flex; flex-direction:column; gap:6px; }
+.note-label { font-size:0.68rem; color:var(--gold); text-transform:uppercase; letter-spacing:1.5px; font-weight:700; }
+.note-textarea {
+  background: var(--navy3); border: 1px solid var(--border);
+  border-radius: 8px; color: var(--cream); padding: 10px 14px;
+  font-family:'Lato',sans-serif; font-size:0.85rem; line-height:1.65;
+  resize: vertical; min-height:80px; transition:border-color 0.2s;
+  font-weight:300;
+}
+.note-textarea:focus { outline:none; border-color:var(--gold); }
+.note-textarea::placeholder { color:rgba(143,160,184,0.45); font-style:italic; }
+
+/* ── SENTIMENT ROW ── */
+.sentiment-row { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px; align-items:center; }
+.sent-label { font-size:0.68rem; color:var(--silver); text-transform:uppercase; letter-spacing:1px; margin-right:4px; }
+.sent-btn {
+  padding:5px 14px; border-radius:20px; border:1px solid; font-size:0.75rem;
+  font-weight:700; cursor:pointer; transition:all 0.2s; background:transparent;
+  letter-spacing:0.5px;
+}
+.sent-bull { border-color:var(--green); color:var(--green); }
+.sent-bull.sel, .sent-bull:hover { background:var(--green-l); }
+.sent-bear { border-color:var(--red); color:var(--red); }
+.sent-bear.sel, .sent-bear:hover { background:var(--red-l); }
+.sent-neut { border-color:var(--blue); color:var(--blue); }
+.sent-neut.sel, .sent-neut:hover { background:var(--blue-l); }
+.sent-wait { border-color:var(--orange); color:var(--orange); }
+.sent-wait.sel, .sent-wait:hover { background:rgba(200,120,32,0.12); }
+
+/* ── WEEKLY GRID ── */
+.weeks-title {
+  font-size:0.7rem; color:var(--gold); text-transform:uppercase;
+  letter-spacing:2px; font-weight:700; margin-bottom:12px;
+  display:flex; align-items:center; gap:10px;
+}
+.weeks-title::after { content:''; flex:1; height:1px; background:var(--border); }
+.weeks-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+@media(max-width:860px) { .weeks-grid { grid-template-columns:repeat(2,1fr); } }
+@media(max-width:480px) { .weeks-grid { grid-template-columns:1fr; } }
+
+/* ── WEEK COLUMN ── */
+.week-col {
+  background: var(--navy3); border:1px solid var(--border2);
+  border-radius:12px; overflow:hidden; transition:border-color 0.2s;
+}
+.week-col:hover { border-color:var(--border); }
+.week-header {
+  padding:8px 12px; background:rgba(201,168,76,0.07);
+  border-bottom:1px solid var(--border2);
+  display:flex; justify-content:space-between; align-items:center;
+}
+.week-num { font-family:'Cinzel',serif; font-size:0.72rem; color:var(--gold); letter-spacing:1px; }
+.week-dates { font-size:0.65rem; color:var(--silver); }
+.week-body { padding:10px; display:flex; flex-direction:column; gap:8px; }
+
+/* ── IMAGE SLOT ── */
+.img-slot-wrap { position:relative; }
+.img-slot-label { font-size:0.62rem; color:var(--silver); letter-spacing:0.8px; text-transform:uppercase; margin-bottom:4px; display:flex; justify-content:space-between; align-items:center; }
+.img-slot-label span { color:var(--gold-d); font-size:0.6rem; cursor:pointer; }
+.img-slot-label span:hover { color:var(--gold); }
+.img-slot {
+  width:100%; aspect-ratio:16/9; border:1.5px dashed rgba(201,168,76,0.28);
+  border-radius:8px; background:rgba(8,14,28,0.6);
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  cursor:pointer; overflow:hidden; position:relative; transition:border-color 0.2s;
+}
+.img-slot:hover { border-color:var(--gold); }
+.img-slot img { width:100%; height:100%; object-fit:cover; display:block; }
+.img-slot .slot-ph { display:flex; flex-direction:column; align-items:center; gap:4px; pointer-events:none; }
+.img-slot .slot-ph-icon { font-size:1.4rem; opacity:0.45; }
+.img-slot .slot-ph-txt { font-size:0.62rem; color:var(--silver); opacity:0.6; }
+.img-slot input[type=file] { position:absolute; inset:0; opacity:0; cursor:pointer; width:100%; height:100%; }
+.img-slot .del-img {
+  position:absolute; top:5px; right:5px; background:rgba(184,48,48,0.88);
+  color:white; border:none; border-radius:50%; width:20px; height:20px;
+  font-size:0.65rem; cursor:pointer; display:none; align-items:center; justify-content:center;
+}
+.img-slot:hover .del-img.has-img { display:flex; }
+
+/* ── SCENARIO TAGS ── */
+.scenario-row { display:flex; gap:6px; flex-wrap:wrap; margin-top:8px; }
+.scenario-tag {
+  padding:3px 10px; border-radius:12px; font-size:0.68rem; font-weight:700;
+  cursor:pointer; user-select:none; transition:all 0.2s; border:1px solid;
+  letter-spacing:0.3px;
+}
+.stag-buy  { border-color:var(--green); color:var(--green); }
+.stag-buy.on  { background:var(--green-l); }
+.stag-sell { border-color:var(--red); color:var(--red); }
+.stag-sell.on { background:var(--red-l); }
+.stag-wait { border-color:var(--orange); color:var(--orange); }
+.stag-wait.on { background:rgba(200,120,32,0.12); }
+.stag-key  { border-color:var(--blue); color:var(--blue); }
+.stag-key.on  { background:var(--blue-l); }
+
+/* ── PROGRESS BAR ── */
+.tf-progress { height:3px; background:var(--navy3); border-radius:2px; margin-bottom:18px; }
+.tf-progress-bar { height:100%; border-radius:2px; transition:width 0.5s; }
+.tf-weekly .tf-progress-bar { background:var(--gold); }
+.tf-daily  .tf-progress-bar { background:var(--silver); }
+.tf-h4     .tf-progress-bar { background:var(--blue); }
+.tf-h1     .tf-progress-bar { background:var(--green); }
+
+/* ── SUMMARY STRIP ── */
+.summary-strip {
+  display:flex; gap:10px; flex-wrap:wrap; padding:14px 22px;
+  border-top:1px solid var(--border2); background:rgba(0,0,0,0.15);
+}
+.strip-item { font-size:0.75rem; color:var(--silver); }
+.strip-item strong { color:var(--cream); }
+
+/* ── MODAL ── */
+.img-modal {
+  display:none; position:fixed; inset:0; background:rgba(0,0,0,0.92);
+  z-index:1000; align-items:center; justify-content:center; flex-direction:column; gap:12px;
+}
+.img-modal.open { display:flex; }
+.img-modal img { max-width:94vw; max-height:84vh; border-radius:10px; border:2px solid var(--gold); object-fit:contain; }
+.img-modal-info { color:var(--gold); font-family:'Cinzel',serif; font-size:0.8rem; letter-spacing:1px; text-align:center; }
+.img-modal-close { position:fixed; top:16px; right:20px; background:var(--gold); color:var(--navy); border:none; border-radius:50%; width:36px; height:36px; font-size:1rem; cursor:pointer; font-weight:700; }
+
+/* ── EMPTY STATE ── */
+.empty-state { text-align:center; padding:48px 20px; color:var(--silver); }
+.empty-state .es-icon { font-size:2.8rem; margin-bottom:12px; opacity:0.4; }
+.empty-state p { font-size:0.9rem; opacity:0.6; }
+
+/* ── DASHBOARD TAB ── */
+.view-tabs { display:flex; gap:8px; margin-bottom:20px; }
+.view-tab {
+  padding:7px 20px; border-radius:8px; border:1px solid var(--border);
+  background:transparent; color:rgba(244,237,216,0.5);
+  font-family:'Lato',sans-serif; font-size:0.82rem; font-weight:700;
+  cursor:pointer; transition:all 0.2s; letter-spacing:0.5px;
+}
+.view-tab.active { background:var(--gold); color:var(--navy); border-color:var(--gold); }
+.view-tab:hover:not(.active) { border-color:var(--gold-d); color:var(--cream); }
+
+/* ── DASHBOARD TABLE ── */
+.dashboard-wrap { background:var(--navy2); border:1px solid var(--border); border-radius:16px; overflow:hidden; margin-bottom:28px; }
+.dashboard-title { font-family:'Cinzel',serif; font-size:0.85rem; color:var(--gold); letter-spacing:2px; padding:16px 22px; border-bottom:1px solid var(--border); background:linear-gradient(90deg,rgba(201,168,76,0.1),transparent); }
+.dash-table { width:100%; border-collapse:collapse; }
+.dash-table th { font-size:0.68rem; color:var(--silver); text-transform:uppercase; letter-spacing:1.5px; padding:10px 14px; border-bottom:1px solid var(--border2); text-align:center; font-weight:700; }
+.dash-table th:first-child { text-align:left; }
+.dash-table td { padding:9px 14px; border-bottom:1px solid var(--border2); text-align:center; font-size:0.8rem; }
+.dash-table td:first-child { text-align:left; font-weight:700; color:var(--gold-l); font-size:0.82rem; letter-spacing:0.5px; }
+.dash-table tr:last-child td { border-bottom:none; }
+.dash-table tr:hover td { background:rgba(201,168,76,0.04); }
+.dash-badge { display:inline-block; padding:3px 10px; border-radius:12px; font-size:0.68rem; font-weight:700; letter-spacing:0.5px; }
+.db-bull { background:var(--green-l); color:var(--green); }
+.db-bear { background:var(--red-l); color:var(--red); }
+.db-neut { background:var(--blue-l); color:var(--blue); }
+.db-wait { background:rgba(200,120,32,0.15); color:var(--orange); border:1px solid rgba(200,120,32,0.25); }
+.db-empty { color:rgba(143,160,184,0.3); font-size:0.7rem; }
+
+/* ── PERFORMANCE MODAL ── */
+.perf-modal {
+  display:none; position:fixed; inset:0; background:rgba(0,0,0,0.88);
+  z-index:1000; align-items:center; justify-content:center;
+}
+.perf-modal.open { display:flex; }
+.perf-box {
+  background:var(--navy2); border:1px solid var(--border); border-radius:18px;
+  width:min(780px,95vw); max-height:90vh; overflow-y:auto; padding:28px;
+  position:relative;
+}
+.perf-box h2 { font-family:'Cinzel',serif; color:var(--gold-l); font-size:1.1rem; letter-spacing:2px; margin-bottom:6px; }
+.perf-box p { color:var(--silver); font-size:0.8rem; margin-bottom:20px; }
+.perf-close { position:absolute; top:16px; right:18px; background:var(--gold); color:var(--navy); border:none; border-radius:50%; width:32px; height:32px; font-size:0.9rem; cursor:pointer; font-weight:700; }
+.perf-table { width:100%; border-collapse:collapse; margin-bottom:20px; }
+.perf-table th { font-size:0.68rem; color:var(--gold); text-transform:uppercase; letter-spacing:1.2px; padding:8px 10px; border-bottom:1px solid var(--border); text-align:left; }
+.perf-table td { padding:8px 10px; border-bottom:1px solid var(--border2); font-size:0.82rem; color:var(--cream); }
+.perf-table tr:last-child td { border-bottom:none; }
+.perf-table input, .perf-table select {
+  background:var(--navy3); border:1px solid var(--border); border-radius:6px;
+  color:var(--cream); padding:5px 9px; font-family:'Lato',sans-serif; font-size:0.8rem;
+  width:100%;
+}
+.perf-table input:focus, .perf-table select:focus { outline:none; border-color:var(--gold); }
+.perf-add-btn {
+  padding:8px 20px; background:var(--gold); color:var(--navy); border:none;
+  border-radius:8px; font-family:'Cinzel',serif; font-size:0.75rem; font-weight:700;
+  letter-spacing:1px; cursor:pointer; margin-bottom:20px;
+}
+.perf-add-btn:hover { background:var(--gold-l); }
+.perf-stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:12px; margin-bottom:20px; }
+.perf-stat { background:var(--navy3); border:1px solid var(--border2); border-radius:10px; padding:12px 16px; text-align:center; }
+.perf-stat-val { font-family:'Cinzel',serif; font-size:1.3rem; font-weight:700; }
+.perf-stat-lbl { font-size:0.65rem; color:var(--silver); text-transform:uppercase; letter-spacing:1px; margin-top:3px; }
+.perf-chart-wrap { background:var(--navy3); border:1px solid var(--border2); border-radius:10px; padding:16px; }
+.perf-chart-title { font-size:0.68rem; color:var(--gold); text-transform:uppercase; letter-spacing:1.5px; margin-bottom:12px; font-weight:700; }
+.perf-bars { display:flex; gap:6px; align-items:flex-end; height:100px; }
+.perf-bar-wrap { flex:1; display:flex; flex-direction:column; align-items:center; gap:4px; }
+.perf-bar { width:100%; border-radius:4px 4px 0 0; transition:height 0.4s; min-height:2px; }
+.perf-bar.pos { background:var(--green); }
+.perf-bar.neg { background:var(--red); border-radius:0 0 4px 4px; }
+.perf-bar-lbl { font-size:0.6rem; color:var(--silver); white-space:nowrap; }
+.perf-bar-val { font-size:0.62rem; font-weight:700; }
+.perf-win { color:var(--green); }
+.perf-lose { color:var(--red); }
+.perf-del { background:transparent; border:none; color:rgba(184,48,48,0.5); cursor:pointer; font-size:0.75rem; padding:2px 6px; }
+.perf-del:hover { color:var(--red); }
+
+/* ── WEEK TREND BUTTONS ── */
+.week-trend-row { display:flex; gap:4px; flex-wrap:wrap; margin-top:6px; margin-bottom:2px; }
+.week-trend-btn {
+  padding:3px 9px; border-radius:14px; border:1px solid; font-size:0.62rem;
+  font-weight:700; cursor:pointer; transition:all 0.2s; background:transparent;
+  letter-spacing:0.3px; font-family:'Lato',sans-serif;
+}
+.wtbull { border-color:var(--green); color:var(--green); }
+.wtbull.wton { background:var(--green-l); }
+.wtbear { border-color:var(--red); color:var(--red); }
+.wtbear.wton { background:var(--red-l); }
+.wtneut { border-color:var(--blue); color:var(--blue); }
+.wtneut.wton { background:var(--blue-l); }
+.wtwait { border-color:var(--orange); color:var(--orange); }
+.wtwait.wton { background:rgba(200,120,32,0.12); }
+
+/* ── CALENDRIER ÉCONOMIQUE ── */
+.eco-section {
+  background: var(--navy2); border:1px solid var(--border);
+  border-radius:16px; overflow:hidden; margin-bottom:28px;
+}
+.eco-header {
+  display:flex; align-items:center; gap:14px; padding:14px 22px;
+  background:linear-gradient(90deg,rgba(42,109,186,0.15) 0%,transparent 100%);
+  border-bottom:1px solid var(--border);
+}
+.eco-badge {
+  font-family:'Cinzel',serif; font-size:0.82rem; font-weight:700;
+  color:white; padding:4px 14px; border-radius:6px; letter-spacing:1px;
+  background:var(--blue);
+}
+.eco-title { font-family:'Cinzel',serif; font-size:0.88rem; color:var(--cream); letter-spacing:1px; flex:1; }
+.eco-body { padding:18px 22px; }
+.eco-pair-tabs { display:flex; gap:8px; margin-bottom:16px; flex-wrap:wrap; }
+.eco-pair-tab {
+  padding:5px 16px; border-radius:20px; border:1px solid var(--border);
+  background:transparent; color:rgba(244,237,216,0.5);
+  font-family:'Lato',sans-serif; font-size:0.78rem; font-weight:700;
+  cursor:pointer; transition:all 0.2s;
+}
+.eco-pair-tab.active { background:rgba(42,109,186,0.2); border-color:var(--blue); color:#6aabff; }
+.eco-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+@media(max-width:700px) { .eco-grid { grid-template-columns:1fr; } }
+.eco-currency { }
+.eco-currency-title {
+  font-size:0.7rem; color:var(--gold); text-transform:uppercase;
+  letter-spacing:2px; font-weight:700; margin-bottom:10px;
+  display:flex; align-items:center; gap:8px;
+}
+.eco-currency-title::after { content:''; flex:1; height:1px; background:var(--border); }
+.eco-event {
+  display:flex; align-items:flex-start; gap:10px;
+  padding:8px 12px; border-radius:8px; margin-bottom:6px;
+  background:var(--navy3); border:1px solid var(--border2);
+  transition:border-color 0.2s;
+}
+.eco-event:hover { border-color:var(--border); }
+.eco-impact {
+  width:8px; height:8px; border-radius:50%; flex-shrink:0; margin-top:4px;
+}
+.eco-impact-high   { background:#e74c3c; box-shadow:0 0 5px rgba(231,76,60,0.5); }
+.eco-impact-medium { background:var(--orange); }
+.eco-impact-low    { background:var(--green); }
+.eco-event-name { font-size:0.8rem; color:var(--cream); font-weight:700; line-height:1.3; }
+.eco-event-detail { font-size:0.7rem; color:var(--silver); margin-top:2px; line-height:1.4; }
+.eco-event-freq {
+  font-size:0.62rem; background:rgba(143,160,184,0.1);
+  border:1px solid rgba(143,160,184,0.2); border-radius:10px;
+  padding:2px 7px; color:var(--silver); white-space:nowrap; flex-shrink:0;
+}
+.eco-legend { display:flex; gap:14px; margin-bottom:14px; flex-wrap:wrap; }
+.eco-legend-item { display:flex; align-items:center; gap:5px; font-size:0.68rem; color:var(--silver); }
+.eco-legend-dot { width:8px; height:8px; border-radius:50%; }
+
+/* ── BLOC CALENDRIER ÉCONOMIQUE DÉDIÉ ── */
+.eco-block {
+  background: var(--navy2); border: 1px solid var(--border);
+  border-radius: 16px; overflow: hidden; margin-bottom: 28px;
+}
+.eco-block-header {
+  display: flex; align-items: center; gap: 12px; padding: 14px 22px;
+  background: linear-gradient(90deg, rgba(42,109,186,0.15) 0%, transparent 100%);
+  border-bottom: 1px solid var(--border); flex-wrap: wrap;
+}
+.eco-block-badge { font-size: 1.2rem; }
+.eco-block-title { font-family:'Cinzel',serif; font-size: 0.9rem; color: var(--cream); letter-spacing: 1px; flex: 1; }
+.eco-block-title strong { color: var(--gold-l); }
+.eco-block-sub { font-size: 0.7rem; color: var(--silver); letter-spacing: 2px; }
+.eco-block-body { padding: 18px 22px; }
+
+/* Onglets semaines */
+.eco-week-tabs { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+.eco-week-tab {
+  padding: 6px 18px; border-radius: 20px; border: 1px solid var(--border);
+  background: transparent; color: rgba(244,237,216,0.5);
+  font-family: 'Lato', sans-serif; font-size: 0.8rem; font-weight: 700;
+  cursor: pointer; transition: all 0.2s;
+}
+.eco-week-tab:hover { border-color: var(--blue); color: #6aabff; }
+.eco-week-tab.active { background: rgba(42,109,186,0.2); border-color: var(--blue); color: #6aabff; }
+
+/* Légende */
+.eco-legend-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; align-items: center; }
+.eco-leg { display: flex; align-items: center; gap: 5px; font-size: 0.68rem; color: var(--silver); }
+
+/* Badges impact */
+.eco-impact-badge {
+  display: inline-block; padding: 2px 7px; border-radius: 8px;
+  font-size: 0.62rem; font-weight: 700; letter-spacing: 0.5px;
+}
+.eco-impact-high   { background: rgba(231,76,60,0.18); color: #e74c3c; border: 1px solid rgba(231,76,60,0.4); }
+.eco-impact-medium { background: rgba(200,120,32,0.18); color: var(--orange); border: 1px solid rgba(200,120,32,0.4); }
+.eco-impact-low    { background: rgba(29,138,82,0.18); color: var(--green); border: 1px solid rgba(29,138,82,0.4); }
+
+/* Badges devise */
+.eco-cur-badge {
+  display: inline-block; padding: 2px 8px; border-radius: 10px;
+  font-size: 0.68rem; font-weight: 700;
+}
+.eco-cur-base  { background: rgba(201,168,76,0.18); color: var(--gold); border: 1px solid rgba(201,168,76,0.4); }
+.eco-cur-quote { background: rgba(42,109,186,0.18); color: #6aabff; border: 1px solid rgba(42,109,186,0.4); }
+
+/* Groupe par jour */
+.eco-day-group { margin-bottom: 16px; }
+.eco-day-label {
+  font-size: 0.72rem; color: var(--gold); font-weight: 700;
+  letter-spacing: 1px; text-transform: uppercase;
+  padding: 4px 0 8px; border-bottom: 1px solid var(--border2); margin-bottom: 8px;
+}
+.eco-week-subtitle { font-size: 0.72rem; color: var(--silver); margin-bottom: 14px; letter-spacing: 0.5px; }
+
+/* Carte annonce */
+.eco-card {
+  background: var(--navy3); border: 1px solid var(--border2);
+  border-radius: 10px; padding: 12px 14px; margin-bottom: 8px;
+  transition: border-color 0.2s;
+}
+.eco-card:hover { border-color: var(--border); }
+.eco-card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 5px; flex-wrap: wrap; gap: 6px; }
+.eco-card-left { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.eco-card-name { font-size: 0.85rem; color: var(--cream); font-weight: 700; }
+.eco-card-desc { font-size: 0.72rem; color: var(--silver); margin-bottom: 8px; line-height: 1.4; }
+.eco-card-effects { display: flex; flex-direction: column; gap: 4px; }
+.eco-card-bull {
+  font-size: 0.75rem; color: var(--green); font-weight: 700;
+  background: rgba(29,138,82,0.08); border-radius: 6px;
+  padding: 5px 10px; border-left: 3px solid var(--green); line-height: 1.4;
+}
+.eco-card-bear {
+  font-size: 0.75rem; color: var(--red); font-weight: 700;
+  background: rgba(184,48,48,0.08); border-radius: 6px;
+  padding: 5px 10px; border-left: 3px solid var(--red); line-height: 1.4;
+}
+.eco-empty { font-size: 0.82rem; color: var(--silver); padding: 20px 0; text-align: center; opacity: 0.6; }
+.eco-disclaimer { font-size: 0.65rem; color: var(--silver); opacity: 0.5; margin-top: 14px; line-height: 1.5; }
+
+
+/* Carte colorée selon résultat */
+.eco-card-bull { border-color: rgba(29,138,82,0.5) !important; background: rgba(29,138,82,0.04); }
+.eco-card-bear { border-color: rgba(184,48,48,0.5) !important; background: rgba(184,48,48,0.04); }
+.eco-card-neut { border-color: rgba(42,109,186,0.4) !important; }
+
+/* ── PANNEAU ANNONCES PAR SEMAINE (ancien, conservé vide) ── */
+.week-eco-panel { display: none; }
+
+/* Mobile */
+@media(max-width:600px) {
+  .eco-block-body { padding: 14px 12px; }
+  .eco-block-header { padding: 12px 14px; }
+  .eco-week-tabs { gap: 6px; }
+  .eco-week-tab { padding: 5px 12px; font-size: 0.75rem; }
+  .eco-card { padding: 10px 11px; }
+  .eco-card-name { font-size: 0.8rem; }
+  .eco-card-bull, .eco-card-bear { font-size: 0.7rem; padding: 4px 8px; }
+  .weeks-grid { grid-template-columns: 1fr !important; }
+}
+
+/* ── SAVE BTN ── */
+.save-bar { position:fixed; bottom:20px; right:24px; display:flex; gap:10px; z-index:300; }
+.btn-save {
+  padding:10px 22px; background:var(--gold); color:var(--navy);
+  border:none; border-radius:8px; font-family:'Cinzel',serif;
+  font-size:0.78rem; letter-spacing:1px; cursor:pointer; font-weight:700;
+  box-shadow:0 4px 20px rgba(201,168,76,0.4); transition:all 0.2s;
+}
+.btn-save:hover { background:var(--gold-l); transform:translateY(-2px); }
+.save-toast {
+  position:fixed; bottom:70px; right:24px; background:var(--green);
+  color:white; padding:8px 18px; border-radius:8px; font-size:0.8rem;
+  font-weight:700; z-index:400; opacity:0; transition:opacity 0.3s;
+  pointer-events:none;
+}
+.save-toast.show { opacity:1; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="app-header">
+  <div class="logo">FOREX ANALYST<span>JOURNAL MENSUEL</span></div>
+  <div class="header-controls">
+    <span class="ctrl-label">Mois</span>
+    <select class="ctrl-select" id="selMonth" onchange="loadData()">
+      <option value="2025-01">Janvier 2025</option>
+      <option value="2025-02">Février 2025</option>
+      <option value="2025-03">Mars 2025</option>
+      <option value="2025-04">Avril 2025</option>
+      <option value="2025-05">Mai 2025</option>
+      <option value="2025-06">Juin 2025</option>
+      <option value="2025-07">Juillet 2025</option>
+      <option value="2025-08">Août 2025</option>
+      <option value="2025-09">Septembre 2025</option>
+      <option value="2025-10">Octobre 2025</option>
+      <option value="2025-11">Novembre 2025</option>
+      <option value="2025-12">Décembre 2025</option>
+      <option value="2026-01">Janvier 2026</option>
+      <option value="2026-02">Février 2026</option>
+      <option value="2026-03" selected>Mars 2026</option>
+      <option value="2026-04">Avril 2026</option>
+      <option value="2026-05">Mai 2026</option>
+      <option value="2026-06">Juin 2026</option>
+      <option value="2026-07">Juillet 2026</option>
+      <option value="2026-08">Août 2026</option>
+      <option value="2026-09">Septembre 2026</option>
+      <option value="2026-10">Octobre 2026</option>
+      <option value="2026-11">Novembre 2026</option>
+      <option value="2026-12">Décembre 2026</option>
+      <option value="2027-01">Janvier 2027</option>
+      <option value="2027-02">Février 2027</option>
+      <option value="2027-03">Mars 2027</option>
+      <option value="2027-04">Avril 2027</option>
+      <option value="2027-05">Mai 2027</option>
+      <option value="2027-06">Juin 2027</option>
+      <option value="2027-07">Juillet 2027</option>
+      <option value="2027-08">Août 2027</option>
+      <option value="2027-09">Septembre 2027</option>
+      <option value="2027-10">Octobre 2027</option>
+      <option value="2027-11">Novembre 2027</option>
+      <option value="2027-12">Décembre 2027</option>
+      <option value="2028-01">Janvier 2028</option>
+      <option value="2028-02">Février 2028</option>
+      <option value="2028-03">Mars 2028</option>
+      <option value="2028-04">Avril 2028</option>
+      <option value="2028-05">Mai 2028</option>
+      <option value="2028-06">Juin 2028</option>
+      <option value="2028-07">Juillet 2028</option>
+      <option value="2028-08">Août 2028</option>
+      <option value="2028-09">Septembre 2028</option>
+      <option value="2028-10">Octobre 2028</option>
+      <option value="2028-11">Novembre 2028</option>
+      <option value="2028-12">Décembre 2028</option>
+    </select>
+    <div class="ctrl-sep"></div>
+    <span class="ctrl-label">Paire</span>
+    <select class="ctrl-select" id="selPairHeader" onchange="selectPairFromHeader()">
+      <option>Jump 10</option><option>Jump 25</option>
+      <option>Jump 50</option><option>Jump 75</option>
+      <option>Boom 100</option><option>Boom 600</option><option>Boom 900</option>
+      <option>Step Index 100</option><option>Step Index 300</option>
+      <option>Volatility 10</option><option>Volatility 25</option>
+      <option>Volatility 75</option><option>Volatility 100</option>
+      <option>Volatility 10 (1s)</option><option>Volatility 25 (1s)</option>
+      <option>Volatility 75 (1s)</option>
+    </select>
+    <button class="btn-new" onclick="exportData()">⬇ Exporter</button>
+    <button class="btn-new" style="background:var(--blue);margin-left:6px;" onclick="openPerfModal()">📈 Performance</button>
+  </div>
+</header>
+
+<div class="main">
+
+  <!-- VIEW TABS -->
+  <div class="view-tabs">
+    <button class="view-tab active" id="tab-journal" onclick="switchView('journal')">📋 Journal</button>
+    <button class="view-tab" id="tab-dashboard" onclick="switchView('dashboard')">📊 Tableau de bord</button>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="dashboardContent" style="display:none;"></div>
+
+  <!-- PAIR TABS -->
+  <div class="pair-tabs">
+    <button class="pair-tab active" onclick="selectPair('Jump 10',this)">Jump 10</button>
+    <button class="pair-tab" onclick="selectPair('Jump 25',this)">Jump 25</button>
+    <button class="pair-tab" onclick="selectPair('Jump 50',this)">Jump 50</button>
+    <button class="pair-tab" onclick="selectPair('Jump 75',this)">Jump 75</button>
+    <button class="pair-tab" onclick="selectPair('Boom 100',this)">Boom 100</button>
+    <button class="pair-tab" onclick="selectPair('Boom 600',this)">Boom 600</button>
+    <button class="pair-tab" onclick="selectPair('Boom 900',this)">Boom 900</button>
+    <button class="pair-tab" onclick="selectPair('Step Index 100',this)">Step Index 100</button>
+    <button class="pair-tab" onclick="selectPair('Step Index 300',this)">Step Index 300</button>
+    <button class="pair-tab" onclick="selectPair('Volatility 10',this)">Volatility 10</button>
+    <button class="pair-tab" onclick="selectPair('Volatility 25',this)">Volatility 25</button>
+    <button class="pair-tab" onclick="selectPair('Volatility 75',this)">Volatility 75</button>
+    <button class="pair-tab" onclick="selectPair('Volatility 100',this)">Volatility 100</button>
+    <button class="pair-tab" onclick="selectPair('Volatility 10 (1s)',this)">Volatility 10 (1s)</button>
+    <button class="pair-tab" onclick="selectPair('Volatility 25 (1s)',this)">Volatility 25 (1s)</button>
+    <button class="pair-tab" onclick="selectPair('Volatility 75 (1s)',this)">Volatility 75 (1s)</button>
+  </div>
+
+  <!-- ANALYSIS CONTENT -->
+  <div id="analysisContent"></div>
+
+</div><!-- end main -->
+
+<!-- SAVE BAR -->
+<div class="save-bar">
+  <button class="btn-save" onclick="saveData()">💾 Sauvegarder</button>
+</div>
+<div class="save-toast" id="saveToast">✅ Analyse sauvegardée !</div>
+
+<!-- IMAGE MODAL -->
+<div class="img-modal" id="imgModal" onclick="closeModal()">
+  <button class="img-modal-close" onclick="closeModal()">✕</button>
+  <div class="img-modal-info" id="imgModalInfo"></div>
+  <img id="imgModalEl" src="" alt="">
+</div>
+
+<!-- PERFORMANCE MODAL -->
+<div class="perf-modal" id="perfModal">
+  <div class="perf-box">
+    <button class="perf-close" onclick="closePerfModal()">✕</button>
+    <h2>📈 PERFORMANCE DES TRADES</h2>
+    <p>Enregistre tes trades et relie-les à tes analyses pour suivre tes résultats.</p>
+    <div class="perf-stats" id="perfStats"></div>
+    <div class="perf-chart-wrap" id="perfChartWrap" style="margin-bottom:20px;"></div>
+    <button class="perf-add-btn" onclick="addTradeRow()">+ Ajouter un trade</button>
+    <table class="perf-table">
+      <thead><tr>
+        <th>Date</th><th>Paire</th><th>Direction</th><th>R:R visé</th><th>Résultat</th><th>R réalisé</th><th>Note</th><th></th>
+      </tr></thead>
+      <tbody id="perfTableBody"></tbody>
+    </table>
+  </div>
+</div>
+
+<script type="module">
+// ── FIREBASE CONFIG ──
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAV7XYXuz3tSCFywWNKYZir_hn59B2dfww",
+  authDomain: "journal-de-trading-forex.firebaseapp.com",
+  projectId: "journal-de-trading-forex",
+  storageBucket: "journal-de-trading-forex.appspot.com",
+  messagingSenderId: "474832192074",
+  appId: "1:474832192074:web/b072b58d1711ae2cfc9cb3"
+};
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+// ────────────────────────────────────────────────
+// STATE
+// ────────────────────────────────────────────────
+const PAIRS = [
+  'Jump 10','Jump 25','Jump 50','Jump 75',
+  'Boom 100','Boom 600','Boom 900',
+  'Step Index 100','Step Index 300',
+  'Volatility 10','Volatility 25','Volatility 75','Volatility 100',
+  'Volatility 10 (1s)','Volatility 25 (1s)','Volatility 75 (1s)'
+];
+const TFS   = [
+  { id:'weekly', label:'WEEKLY', cls:'tf-weekly', color:'#c9a84c',
+    desc:'Tendance générale, structure macro, niveaux clés HTF' },
+  { id:'daily',  label:'DAILY',  cls:'tf-daily',  color:'#8fa0b8',
+    desc:'Structure du marché daily, zones S/R, orderblocks' },
+  { id:'h4',     label:'H4',     cls:'tf-h4',     color:'#2a6dba',
+    desc:'Tendance intermédiaire, opportunités, scénarios d\'entrée' },
+  { id:'h1',     label:'H1',     cls:'tf-h1',     color:'#1d8a52',
+    desc:'Entrées précises, conformité H4/Daily, points de décision' },
+];
+const IMG_LABELS_WEEKLY = ['Chart 1', 'Chart 2', 'Chart 3'];
+const IMG_LABELS_OTHER  = ['Chart 1', 'Chart 2', 'Chart 3', 'Chart 4', 'Chart 5'];
+
+function getImgLabels(tfId) {
+  return tfId === 'weekly' ? IMG_LABELS_WEEKLY : IMG_LABELS_OTHER;
+}
+function getImgCount(tfId) {
+  return tfId === 'weekly' ? 3 : 5;
+}
+
+// ── CALCUL AUTOMATIQUE DES SEMAINES DE TRADING (Lundi→Vendredi) ──
+function computeWeekDates(yearMonth) {
+  const [year, month] = yearMonth.split('-').map(Number);
+  const MONTH_SHORT = ['Jan','Fév','Mar','Avr','Mai','Jun','Jul','Aoû','Sep','Oct','Nov','Déc'];
+  const weeks = [];
+  const date = new Date(year, month - 1, 1);
+  // Aller au premier lundi du mois (ou rester si c'est un lundi)
+  const day = date.getDay(); // 0=dim, 1=lun...
+  const toMonday = day === 0 ? 1 : day === 1 ? 0 : 8 - day;
+  date.setDate(date.getDate() + toMonday);
+
+  for (let w = 0; w < 4; w++) {
+    const mon = new Date(date);
+    const fri = new Date(date);
+    fri.setDate(fri.getDate() + 4);
+    // Si le lundi dépasse le mois, on arrête
+    if (mon.getMonth() !== month - 1) break;
+    const monLbl = `${String(mon.getDate()).padStart(2,'0')} ${MONTH_SHORT[mon.getMonth()]}`;
+    const friLbl = `${String(fri.getDate()).padStart(2,'0')} ${MONTH_SHORT[fri.getMonth()]}`;
+    weeks.push({ num: `S${w+1}`, dates: `${monLbl} — ${friLbl}` });
+    date.setDate(date.getDate() + 7);
+  }
+  // Toujours 4 semaines
+  while (weeks.length < 4) weeks.push({ num:`S${weeks.length+1}`, dates:`Sem. ${weeks.length+1}` });
+  return weeks;
+}
+
+// ── DÉTECTION AUTOMATIQUE DU MOIS ACTUEL ──
+function detectCurrentMonth() {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, '0');
+  return `${y}-${m}`;
+}
+
+let currentPair  = 'Jump 10';
+let currentMonth = detectCurrentMonth();
+
+// ── AUTOSAVE (2 secondes après la dernière modification) ──
+let autoSaveTimer = null;
+function scheduleAutoSave() {
+  clearTimeout(autoSaveTimer);
+  autoSaveTimer = setTimeout(async () => {
+    await saveData(true);
+  }, 2000);
+}
+
+// Storage: data[month][pair][tf] = { sentiment, notes:{trend,levels,scenarios,structure}, weeks:[{imgs:[b64,b64,b64], note}x4] }
+let data = {};
+
+function storageKey() { return `monthly_${currentMonth}_${currentPair.replace('/','_')}`; }
+function storageKeyAll(m,p) { return `monthly_${m}_${p.replace('/','_')}`; }
+
+function getEntry() {
+  const key = storageKey();
+  if (!data[key]) {
+    data[key] = {
+      sentiment: '',
+      notes: { trend:'', levels:'', scenarios:'', structure:'' },
+      tfs: {}
+    };
+    TFS.forEach(tf => {
+      const imgCount = getImgCount(tf.id);
+      data[key].tfs[tf.id] = {
+        sentiment: '',
+        notes: { trend:'', levels:'', scenarios:'', structure:'' },
+        weeks: Array.from({length:4}, () => ({ imgs: Array(imgCount).fill(''), note:'', trend:'' }))
+      };
+    });
+  }
+  return data[key];
+}
+
+async function saveData(auto = false) {
+  const key = storageKey();
+  if (!data[key]) return;
+  try {
+    await setDoc(doc(db, 'analyses', key), data[key]);
+    const toast = document.getElementById('saveToast');
+    toast.textContent = auto ? '⚡ Sauvegarde automatique' : '✅ Analyse sauvegardée !';
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2200);
+  } catch(e) {
+    console.error('Firebase save error:', e);
+    alert('Erreur de sauvegarde : ' + e.message);
+  }
+}
+
+async function loadData() {
+  currentMonth = document.getElementById('selMonth').value;
+  const key = storageKey();
+  try {
+    const snap = await getDoc(doc(db, 'analyses', key));
+    if (snap.exists()) {
+      data[key] = snap.data();
+    }
+  } catch(e) {
+    console.error('Firebase load error:', e);
+  }
+  renderAnalysis();
+}
+
+// ────────────────────────────────────────────────
+// CALENDRIER ÉCONOMIQUE
+// ────────────────────────────────────────────────
+
+// Annonces économiques par devise
+const ECO_EVENTS = {
+  AUD: [
+    { name:'Décision taux RBA', detail:'Reserve Bank of Australia — taux directeur', impact:'high',
+      bullBase:'Hausse taux → AUD fort', bearBase:'Baisse taux → AUD faible' },
+    { name:'Procès-verbal RBA', detail:'Minutes de la réunion RBA', impact:'medium',
+      bullBase:'Ton hawkish → AUD fort', bearBase:'Ton dovish → AUD faible' },
+    { name:'Emploi / Chômage', detail:'Employment Change + Unemployment Rate', impact:'high',
+      bullBase:'Emploi fort → AUD haussier', bearBase:'Emploi faible → AUD baissier' },
+    { name:'CPI Australie', detail:'Inflation trimestrielle & mensuelle', impact:'high',
+      bullBase:'CPI élevé → RBA hawkish → AUD fort', bearBase:'CPI faible → RBA dovish → AUD faible' },
+    { name:'Ventes au détail', detail:'Retail Sales — consommation des ménages', impact:'medium',
+      bullBase:'Ventes fortes → AUD haussier', bearBase:'Ventes faibles → AUD baissier' },
+    { name:'Balance commerciale', detail:'Exports - Imports (biens & services)', impact:'medium',
+      bullBase:'Surplus → AUD haussier', bearBase:'Déficit → AUD baissier' },
+    { name:'PMI Manufacturier', detail:'S&P Global Manufacturing PMI', impact:'medium',
+      bullBase:'PMI >50 → AUD fort', bearBase:'PMI <50 → AUD faible' },
+    { name:'Indice NAB Business', detail:'NAB Business Confidence & Conditions', impact:'medium',
+      bullBase:'Confiance forte → AUD haussier', bearBase:'Confiance faible → AUD baissier' },
+    { name:'PIB Australie', detail:'Gross Domestic Product trimestriel', impact:'high',
+      bullBase:'PIB fort → AUD haussier', bearBase:'PIB faible → AUD baissier' },
+  ],
+  NZD: [
+    { name:'Décision taux RBNZ', detail:'Reserve Bank of New Zealand — taux directeur', impact:'high',
+      bullBase:'Hausse taux → NZD fort', bearBase:'Baisse taux → NZD faible' },
+    { name:'CPI Nouvelle-Zélande', detail:'Inflation trimestrielle', impact:'high',
+      bullBase:'CPI élevé → NZD haussier', bearBase:'CPI faible → NZD baissier' },
+    { name:'Emploi / Chômage', detail:'Employment Change + Unemployment Rate', impact:'high',
+      bullBase:'Emploi fort → NZD haussier', bearBase:'Emploi faible → NZD baissier' },
+    { name:'Balance commerciale', detail:'Trade Balance mensuelle', impact:'medium',
+      bullBase:'Surplus → NZD haussier', bearBase:'Déficit → NZD baissier' },
+    { name:'PMI Manufacturier', detail:'BusinessNZ Manufacturing PMI', impact:'medium',
+      bullBase:'PMI >50 → NZD fort', bearBase:'PMI <50 → NZD faible' },
+    { name:'Indice ANZ Business', detail:'ANZ Business Confidence', impact:'medium',
+      bullBase:'Confiance forte → NZD haussier', bearBase:'Confiance faible → NZD baissier' },
+    { name:'PIB Nouvelle-Zélande', detail:'Gross Domestic Product trimestriel', impact:'high',
+      bullBase:'PIB fort → NZD haussier', bearBase:'PIB faible → NZD baissier' },
+  ],
+  EUR: [
+    { name:'PMI Manufacturier Flash', detail:'HCOB Manufacturing PMI préliminaire', impact:'high',
+      bullBase:'PMI >50 → EUR haussier', bearBase:'PMI <50 → EUR baissier' },
+    { name:'PMI Services Flash', detail:'HCOB Services PMI préliminaire', impact:'high',
+      bullBase:'PMI >50 → EUR haussier', bearBase:'PMI <50 → EUR baissier' },
+    { name:'CPI Zone Euro', detail:'Inflation HICP préliminaire', impact:'high',
+      bullBase:'CPI élevé → BCE hawkish → EUR fort', bearBase:'CPI faible → BCE dovish → EUR faible' },
+    { name:'ZEW Economic Sentiment', detail:'ZEW — sentiment investisseurs Allemagne', impact:'medium',
+      bullBase:'ZEW positif → EUR haussier', bearBase:'ZEW négatif → EUR baissier' },
+    { name:'IFO Business Climate', detail:'Institut IFO — confiance entreprises Allemagne', impact:'high',
+      bullBase:'IFO fort → EUR haussier', bearBase:'IFO faible → EUR baissier' },
+    { name:'Décision taux BCE', detail:'Banque Centrale Européenne — taux directeur', impact:'high',
+      bullBase:'Hausse taux → EUR fort', bearBase:'Baisse taux → EUR faible' },
+    { name:'PIB Zone Euro', detail:'GDP préliminaire trimestriel', impact:'high',
+      bullBase:'PIB fort → EUR haussier', bearBase:'PIB faible → EUR baissier' },
+    { name:'Ventes au détail', detail:'Retail Sales zone euro', impact:'medium',
+      bullBase:'Ventes fortes → EUR haussier', bearBase:'Ventes faibles → EUR baissier' },
+  ],
+  GBP: [
+    { name:'PMI Manufacturier', detail:'S&P Global Manufacturing PMI', impact:'high',
+      bullBase:'PMI >50 → GBP haussier', bearBase:'PMI <50 → GBP baissier' },
+    { name:'PMI Services', detail:'S&P Global Services PMI', impact:'high',
+      bullBase:'PMI >50 → GBP haussier', bearBase:'PMI <50 → GBP baissier' },
+    { name:'PIB Royaume-Uni', detail:'GDP mensuel & trimestriel', impact:'high',
+      bullBase:'PIB fort → GBP haussier', bearBase:'PIB faible → GBP baissier' },
+    { name:'CPI Royaume-Uni', detail:'Inflation CPI & RPI mensuel', impact:'high',
+      bullBase:'CPI élevé → BOE hawkish → GBP fort', bearBase:'CPI faible → BOE dovish → GBP faible' },
+    { name:'Emploi / Salaires', detail:'Claimant Count + Unemployment Rate + Salaires', impact:'high',
+      bullBase:'Emploi fort + salaires → GBP haussier', bearBase:'Emploi faible → GBP baissier' },
+    { name:'Ventes au détail', detail:'Retail Sales mensuel', impact:'high',
+      bullBase:'Ventes fortes → GBP haussier', bearBase:'Ventes faibles → GBP baissier' },
+    { name:'Décision taux BOE', detail:'Bank of England — taux directeur', impact:'high',
+      bullBase:'Hausse taux → GBP fort', bearBase:'Baisse taux → GBP faible' },
+    { name:'Balance commerciale', detail:'Trade Balance biens & services', impact:'medium',
+      bullBase:'Surplus → GBP haussier', bearBase:'Déficit → GBP baissier' },
+  ],
+  SGD: [
+    { name:'PIB Singapour (advance)', detail:'GDP advance estimate trimestriel — MTI', impact:'high',
+      bullBase:'PIB fort → SGD haussier', bearBase:'PIB faible → SGD baissier' },
+    { name:'Exportations NODX', detail:'Non-Oil Domestic Exports — indicateur clé', impact:'high',
+      bullBase:'NODX élevé → SGD haussier', bearBase:'NODX faible → SGD baissier' },
+    { name:'CPI Singapour', detail:'Inflation CPI mensuel — Core & Headline', impact:'high',
+      bullBase:'CPI élevé → MAS hawkish → SGD fort', bearBase:'CPI faible → MAS dovish → SGD faible' },
+    { name:'Production industrielle', detail:'Industrial Production mensuel', impact:'medium',
+      bullBase:'Production forte → SGD haussier', bearBase:'Production faible → SGD baissier' },
+    { name:'PMI Manufacturier', detail:'S&P Global Singapore Manufacturing PMI', impact:'medium',
+      bullBase:'PMI >50 → SGD haussier', bearBase:'PMI <50 → SGD baissier' },
+    { name:'Ventes au détail', detail:'Retail Sales mensuel — Singapore DOS', impact:'medium',
+      bullBase:'Ventes fortes → SGD haussier', bearBase:'Ventes faibles → SGD baissier' },
+    { name:'Décision politique MAS', detail:'MAS — ajustement bande de change SGD (semi-annuel)', impact:'high',
+      bullBase:'Resserrement MAS → SGD fort', bearBase:'Assouplissement MAS → SGD faible' },
+  ],
+  USD: [
+    { name:'ISM Manufacturier', detail:'ISM Manufacturing PMI', impact:'high',
+      bullBase:'ISM >50 → USD haussier', bearBase:'ISM <50 → USD baissier' },
+    { name:'ISM Services', detail:'ISM Services PMI', impact:'high',
+      bullBase:'ISM >50 → USD haussier', bearBase:'ISM <50 → USD baissier' },
+    { name:'NFP — Non-Farm Payrolls', detail:'Emplois non-agricoles + Unemployment Rate', impact:'high',
+      bullBase:'NFP fort → USD haussier', bearBase:'NFP faible → USD baissier' },
+    { name:'CPI États-Unis', detail:'Consumer Price Index mensuel', impact:'high',
+      bullBase:'CPI élevé → FED hawkish → USD fort', bearBase:'CPI faible → FED dovish → USD faible' },
+    { name:'PPI États-Unis', detail:'Producer Price Index mensuel', impact:'medium',
+      bullBase:'PPI élevé → pression inf. → USD fort', bearBase:'PPI faible → USD baissier' },
+    { name:'Ventes au détail', detail:'Retail Sales mensuel', impact:'high',
+      bullBase:'Ventes fortes → USD haussier', bearBase:'Ventes faibles → USD baissier' },
+    { name:'Décision taux FED', detail:'Federal Reserve — Federal Funds Rate', impact:'high',
+      bullBase:'Hausse taux → USD fort', bearBase:'Baisse taux → USD faible' },
+    { name:'PCE Core', detail:'Personal Consumption Expenditures — favori FED', impact:'high',
+      bullBase:'PCE élevé → FED hawkish → USD fort', bearBase:'PCE faible → FED dovish → USD faible' },
+    { name:'PIB États-Unis', detail:'GDP advance estimate trimestriel', impact:'high',
+      bullBase:'PIB fort → USD haussier', bearBase:'PIB faible → USD baissier' },
+    { name:'Confiance consommateurs CB', detail:'Conference Board Consumer Confidence', impact:'medium',
+      bullBase:'Confiance forte → USD haussier', bearBase:'Confiance faible → USD baissier' },
+    { name:'Demandes chômage hebdo', detail:'Initial Jobless Claims (chaque jeudi)', impact:'medium',
+      bullBase:'Claims faibles → USD haussier', bearBase:'Claims élevés → USD baissier' },
+  ],
+};
+
+// Calcule le Nième jour de la semaine dans un mois
+// dayOfWeek: 0=dim,1=lun,2=mar,3=mer,4=jeu,5=ven,6=sam
+// n: 1=premier, 2=deuxième, etc.
+// ── RENDU BLOC CALENDRIER DÉDIÉ ──
+function renderEcoBlock(weeks) {
+  const [base, quote] = currentPair.split('/');
+  const currencies = [...new Set([base, quote])];
+
+  const weekTabs = weeks.map((wk, wi) => `
+    <button class="eco-week-tab" id="eco-tab-${wi}" onclick="selectEcoWeek(${wi})">${wk.num}</button>
+  `).join('');
+
+  const weekPanels = weeks.map((wk, wi) => {
+    // Toutes les annonces connues pour les deux devises
+    let allEvents = [];
+    currencies.forEach(cur => {
+      (ECO_EVENTS[cur] || []).forEach(e => {
+        const isBase = cur === base;
+        const pairBull = isBase
+          ? `${e.bullBase} → ${currentPair} ▲`
+          : `${e.bullBase} → ${currentPair} ▼`;
+        const pairBear = isBase
+          ? `${e.bearBase} → ${currentPair} ▼`
+          : `${e.bearBase} → ${currentPair} ▲`;
+        allEvents.push({ ...e, currency: cur, isBase, pairBull, pairBear });
+      });
+    });
+
+    const cardsHtml = allEvents.map(e => {
+      const impactTxt = e.impact === 'high' ? 'ÉLEVÉ' : e.impact === 'medium' ? 'MOYEN' : 'FAIBLE';
+      const curCls = e.isBase ? 'eco-cur-base' : 'eco-cur-quote';
+      const ecoKey = `${currentPair}_${currentMonth}_w${wi}_${e.currency}_${e.name.replace(/\s+/g,'_').replace(/[^a-zA-Z0-9_]/g,'').slice(0,25)}`;
+      const saved = getEcoResult(ecoKey);
+      const savedDate = saved.date || '';
+      const resultVal = saved.value || '';
+      const resultDir = saved.dir || '';
+      const dirLabel = resultDir === 'bull' ? '▲ Haussier pour la paire' : resultDir === 'bear' ? '▼ Baissier pour la paire' : resultDir === 'neut' ? '➡ Neutre' : '';
+
+      return `
+      <div class="eco-card ${resultDir ? 'eco-card-'+resultDir : ''}">
+        <div class="eco-card-top">
+          <div class="eco-card-left">
+            <span class="eco-impact-badge eco-impact-${e.impact}">${impactTxt}</span>
+            <span class="eco-cur-badge ${curCls}">${e.currency}</span>
+            <span class="eco-card-name">${e.name}</span>
+          </div>
+        </div>
+        <div class="eco-card-desc">${e.detail}</div>
+        <div class="eco-card-effects">
+          <div class="eco-card-bull">▲ ${e.pairBull}</div>
+          <div class="eco-card-bear">▼ ${e.pairBear}</div>
+        </div>
+        <div class="eco-result-zone">
+          <div class="eco-result-row" style="margin-bottom:6px;">
+            <label class="eco-result-label" style="white-space:nowrap;">📅 Date réelle :</label>
+            <input type="date" class="eco-result-input" style="flex:1;max-width:160px;"
+              value="${savedDate}"
+              onchange="saveEcoResult('${ecoKey}', this.value, document.getElementById('res_${ecoKey}').value, document.getElementById('dir_${ecoKey}').value)">
+          </div>
+          <div class="eco-result-row">
+            <label class="eco-result-label" style="white-space:nowrap;">📊 Résultat :</label>
+            <input type="text" id="res_${ecoKey}" class="eco-result-input" placeholder="Ex: 250K, 3.2%..."
+              value="${resultVal}"
+              onchange="saveEcoResult('${ecoKey}', this.closest('.eco-result-zone').querySelector('input[type=date]').value, this.value, document.getElementById('dir_${ecoKey}').value)">
+            <select id="dir_${ecoKey}" class="eco-result-select"
+              onchange="saveEcoResult('${ecoKey}', this.closest('.eco-result-zone').querySelector('input[type=date]').value, document.getElementById('res_${ecoKey}').value, this.value)">
+              <option value="">— Effet</option>
+              <option value="bull" ${resultDir==='bull'?'selected':''}>▲ Haussier</option>
+              <option value="bear" ${resultDir==='bear'?'selected':''}>▼ Baissier</option>
+              <option value="neut" ${resultDir==='neut'?'selected':''}>➡ Neutre</option>
+            </select>
+          </div>
+          ${dirLabel ? `<div class="eco-result-badge eco-res-${resultDir}">${dirLabel}</div>` : ''}
+        </div>
+      </div>`;
+    }).join('');
+
+    return `<div class="eco-week-panel" id="eco-panel-${wi}" style="display:none;">
+      <div class="eco-week-subtitle">
+        ${wk.dates} · ${allEvents.length} annonce${allEvents.length>1?'s':''} à surveiller
+        <span style="font-size:0.65rem;color:var(--silver);margin-left:8px;">Saisis la date réelle depuis Investing.com ou Forex Factory</span>
+      </div>
+      ${cardsHtml}
+    </div>`;
+  }).join('');
+
+  return `
+  <div class="eco-block">
+    <div class="eco-block-header">
+      <div class="eco-block-badge">📰</div>
+      <div class="eco-block-title">Annonces économiques — <strong>${currentPair}</strong></div>
+      <div class="eco-block-sub">${base} · ${quote}</div>
+    </div>
+    <div class="eco-block-body">
+      <div class="eco-week-tabs">${weekTabs}</div>
+      <div class="eco-legend-row">
+        <span class="eco-leg"><span class="eco-impact-badge eco-impact-high" style="font-size:0.58rem;">ÉLEVÉ</span></span>
+        <span class="eco-leg"><span class="eco-impact-badge eco-impact-medium" style="font-size:0.58rem;">MOYEN</span></span>
+        <span class="eco-leg"><span class="eco-impact-badge eco-impact-low" style="font-size:0.58rem;">FAIBLE</span></span>
+        <span class="eco-leg"><span class="eco-cur-badge eco-cur-base" style="font-size:0.58rem;">${base}</span> Devise de base</span>
+        <span class="eco-leg"><span class="eco-cur-badge eco-cur-quote" style="font-size:0.58rem;">${quote}</span> Devise cotée</span>
+      </div>
+      ${weekPanels}
+    </div>
+  </div>`;
+}
+
+function selectEcoWeek(wi) {
+  const content = document.getElementById('analysisContent');
+  if (!content) return;
+  content.querySelectorAll('.eco-week-tab').forEach((t,i) => t.classList.toggle('active', i===wi));
+  content.querySelectorAll('.eco-week-panel').forEach((p,i) => {
+    p.style.display = i===wi ? 'block' : 'none';
+  });
+}
+
+// ── RÉSULTATS DES ANNONCES (saisie manuelle) ──
+function getEcoResult(key) {
+  try { return JSON.parse(localStorage.getItem('eco_res_'+key) || '{}'); } catch(e) { return {}; }
+}
+
+function saveEcoResult(key, date, value, dir) {
+  localStorage.setItem('eco_res_'+key, JSON.stringify({ date, value, dir }));
+  const card = document.getElementById('dir_'+key)?.closest('.eco-card');
+  if (!card) return;
+  ['eco-card-bull','eco-card-bear','eco-card-neut'].forEach(c => card.classList.remove(c));
+  if (dir) card.classList.add('eco-card-'+dir);
+  let badge = card.querySelector('.eco-result-badge');
+  const labels = { bull:'▲ Haussier pour la paire', bear:'▼ Baissier pour la paire', neut:'➡ Neutre' };
+  if (dir && labels[dir]) {
+    if (!badge) {
+      badge = document.createElement('div');
+      badge.className = 'eco-result-badge';
+      card.querySelector('.eco-result-zone').appendChild(badge);
+    }
+    badge.className = `eco-result-badge eco-res-${dir}`;
+    badge.textContent = labels[dir];
+  } else if (badge) {
+    badge.remove();
+  }
+}
+
+function renderEcoCalendar() { return ''; }
+function renderWeekEcoPanel() { return ''; }
+
+function getCurrencyName(cur) {
+  const names = { AUD:'Dollar Australien', NZD:'Dollar Néo-Zélandais', EUR:'Euro', GBP:'Livre Sterling', SGD:'Dollar de Singapour', USD:'Dollar Américain' };
+  return names[cur] || cur;
+}
+async function selectPair(pair, btn) {
+  currentPair = pair;
+  document.querySelectorAll('.pair-tab').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  document.getElementById('selPairHeader').value = pair;
+  await loadData();
+}
+
+async function selectPairFromHeader() {
+  const pair = document.getElementById('selPairHeader').value;
+  currentPair = pair;
+  document.querySelectorAll('.pair-tab').forEach(b => {
+    b.classList.toggle('active', b.textContent === pair);
+  });
+  await loadData();
+}
+
+function getWeekDates() {
+  return computeWeekDates(currentMonth);
+}
+
+function monthLabel() {
+  const opts = document.getElementById('selMonth').options;
+  for (let o of opts) if (o.value === currentMonth) return o.text;
+  return currentMonth;
+}
+
+function renderAnalysis() {
+  const entry = getEntry();
+  const weeks = getWeekDates();
+  const container = document.getElementById('analysisContent');
+
+  // Count filled images across all TFs
+  let totalImgs = 0;
+  TFS.forEach(tf => {
+    const tfd = entry.tfs[tf.id];
+    tfd.weeks.forEach(w => w.imgs.forEach(img => { if(img) totalImgs++; }));
+  });
+
+  container.innerHTML = `
+    <!-- ANALYSIS HEADER -->
+    <div class="analysis-header">
+      <div>
+        <div class="analysis-title">${currentPair}</div>
+        <div class="analysis-subtitle">${monthLabel()}  ·  Analyse Multi-Timeframe  ·  ${totalImgs} screenshot${totalImgs!==1?'s':''} enregistré${totalImgs!==1?'s':''}</div>
+      </div>
+      <div class="analysis-meta" id="globalSentimentDisplay">
+        ${renderSentimentBadge(entry.sentiment)}
+      </div>
+    </div>
+
+    <!-- CALENDRIER ÉCONOMIQUE DÉDIÉ -->
+    ${renderEcoBlock(weeks)}
+
+    <!-- GLOBAL NOTES (optionnel) -->
+    <div class="tf-section" style="margin-bottom:28px;">
+      <div class="tf-header" onclick="toggleTF('global')">
+        <div class="tf-badge" style="background:var(--gold-d);color:var(--cream);font-size:0.75rem;">SYNTHÈSE</div>
+        <div class="tf-title">Vue d'ensemble — Biais directionnel du mois</div>
+        <div class="tf-toggle" id="toggle-global">▼</div>
+      </div>
+      <div class="tf-body" id="body-global">
+        <div class="sentiment-row">
+          <span class="sent-label">Biais global :</span>
+          ${['HAUSSIER','BAISSIER','NEUTRE','EN ATTENTE'].map((s,i) => `
+            <button class="sent-btn sent-${['bull','bear','neut','wait'][i]} ${entry.sentiment===s?'sel':''}"
+              onclick="setSentiment('global','${s}',this)">${s}</button>`).join('')}
+        </div>
+        <div class="notes-row">
+          <div class="note-block">
+            <div class="note-label">📌 Contexte macro & fondamental</div>
+            <textarea class="note-textarea" placeholder="Contexte économique, news majeures, corrélations inter-marchés..." rows="4"
+              onchange="saveNote('global','trend',this.value)">${entry.notes.trend}</textarea>
+          </div>
+          <div class="note-block">
+            <div class="note-label">🎯 Niveaux clés du mois</div>
+            <textarea class="note-textarea" placeholder="Résistances majeures, supports importants, zones de liquidité..." rows="4"
+              onchange="saveNote('global','levels',this.value)">${entry.notes.levels}</textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TIMEFRAME SECTIONS -->
+    ${TFS.map(tf => renderTFSection(tf, entry.tfs[tf.id], weeks)).join('')}
+  `;
+
+  // Auto-sélectionner la semaine en cours
+  const now = new Date();
+  const [y, m] = currentMonth.split('-').map(Number);
+  let activeWeek = 0;
+  weeks.forEach((wk, wi) => {
+    if (wk.dates.startsWith('Sem.')) return;
+    const parts = wk.dates.split(' — ');
+    const MONTHS_MAP = { Jan:0,Fév:1,Mar:2,Avr:3,Mai:4,Jun:5,Jul:6,Aoû:7,Sep:8,Oct:9,Nov:10,Déc:11 };
+    const [ds, ms] = parts[0].trim().split(' ');
+    const start = new Date(y, MONTHS_MAP[ms] ?? m-1, parseInt(ds));
+    const end = new Date(start); end.setDate(end.getDate() + 6);
+    if (now >= start && now <= end) activeWeek = wi;
+  });
+  // setTimeout pour s'assurer que le DOM est prêt
+  setTimeout(() => selectEcoWeek(activeWeek), 0);
+}
+
+function renderSentimentBadge(s) {
+  if (!s) return `<span class="meta-badge meta-wait">— Biais non défini</span>`;
+  const map = { 'HAUSSIER':'meta-bull', 'BAISSIER':'meta-bear', 'NEUTRE':'meta-neut', 'EN ATTENTE':'meta-wait' };
+  return `<span class="meta-badge ${map[s]||'meta-wait'}">${s}</span>`;
+}
+
+function renderTFSection(tf, tfd, weeks) {
+  const filledImgs = tfd.weeks.reduce((s,w)=>s+w.imgs.filter(Boolean).length,0);
+  const totalImgs  = 4 * getImgCount(tf.id); // 4 semaines × nb imgs
+  const pct = Math.round(filledImgs/totalImgs*100);
+
+  const noteFields = tf.id === 'weekly'
+    ? [['trend','📈 Tendance générale','Structure macro, direction principale, contexte de long terme...'],
+       ['levels','🗺️ Niveaux HTF clés','Supports/résistances majeurs, zones OB, liquidités weekly...']]
+    : tf.id === 'daily'
+    ? [['structure','🧱 Structure du marché','CHoCH, BOS, tendance daily, orderblocks actifs...'],
+       ['levels','📍 Zones S/R importantes','Niveaux daily à surveiller, zones de décision...']]
+    : tf.id === 'h4'
+    ? [['trend','📊 Tendance H4 actuelle','Direction H4, conformité avec Daily/Weekly...'],
+       ['scenarios','⚡ Scénarios possibles','Scénario haussier, scénario baissier, invalidations...']]
+    : [['structure','🔍 Structure H1 (conformité H4)','Points d\'entrée possibles, OB H1, FVG, structure micro...'],
+       ['scenarios','✅ Niveaux d\'entrée précis','Prix exacts, confirmations requises, timing sessions...']];
+
+  return `
+  <div class="tf-section ${tf.cls}" id="section-${tf.id}">
+    <div class="tf-header" onclick="toggleTF('${tf.id}')">
+      <div class="tf-badge">${tf.label}</div>
+      <div class="tf-title">${tf.desc}</div>
+      <div style="font-size:0.72rem;color:var(--silver);margin-right:10px;">${filledImgs}/${totalImgs} 📷</div>
+      <div class="tf-toggle" id="toggle-${tf.id}">▼</div>
+    </div>
+
+    <div class="tf-body" id="body-${tf.id}">
+      <!-- Progress -->
+      <div class="tf-progress">
+        <div class="tf-progress-bar" style="width:${pct}%"></div>
+      </div>
+
+      <!-- Sentiment -->
+      <div class="sentiment-row">
+        <span class="sent-label">Biais ${tf.label} :</span>
+        ${['HAUSSIER','BAISSIER','NEUTRE','EN ATTENTE'].map((s,i) => `
+          <button class="sent-btn sent-${['bull','bear','neut','wait'][i]} ${tfd.sentiment===s?'sel':''}"
+            onclick="setSentiment('${tf.id}','${s}',this)">${s}</button>`).join('')}
+      </div>
+
+      <!-- Notes -->
+      <div class="notes-row" style="margin-bottom:20px;">
+        ${noteFields.map(([key,label,ph]) => `
+          <div class="note-block">
+            <div class="note-label">${label}</div>
+            <textarea class="note-textarea" placeholder="${ph}" rows="3"
+              onchange="saveTFNote('${tf.id}','${key}',this.value)">${tfd.notes[key]||''}</textarea>
+          </div>`).join('')}
+      </div>
+
+      <!-- Weekly screenshots -->
+      <div class="weeks-title">Screenshots par semaine</div>
+      <div class="weeks-grid">
+        ${weeks.map((wk,wi) => renderWeekCol(tf.id, wi, wk, tfd.weeks[wi])).join('')}
+      </div>
+
+    </div>
+
+    <div class="summary-strip">
+      <span class="strip-item">Biais : <strong>${tfd.sentiment||'—'}</strong></span>
+      <span class="strip-item">·</span>
+      <span class="strip-item">Screenshots : <strong>${filledImgs}/${totalImgs}</strong></span>
+      <span class="strip-item">·</span>
+      <span class="strip-item">Complétion : <strong>${pct}%</strong></span>
+      ${trendCounter(tfd) ? `<span class="strip-item">·</span><span class="strip-item">Tendances : <strong>${trendCounter(tfd)}</strong></span>` : ''}
+    </div>
+  </div>`;
+}
+
+function renderWeekCol(tfId, weekIdx, wkMeta, weekData) {
+  const showTrend = ['daily','h4','h1'].includes(tfId);
+  const trendBtns = showTrend ? `
+    <div class="week-trend-row">
+      ${[['HAUSSIÈRE','wtbull'],['BAISSIÈRE','wtbear'],['NEUTRE','wtneut'],['ATTENTE','wtwait']].map(([label,cls]) => `
+        <button class="week-trend-btn ${cls} ${weekData.trend===label?'wton':''}"
+          onclick="setWeekTrend('${tfId}',${weekIdx},'${label}',this)">${label}</button>`).join('')}
+    </div>` : '';
+
+  const trendColors = { 'HAUSSIÈRE':'var(--green)','BAISSIÈRE':'var(--red)','NEUTRE':'var(--blue)','ATTENTE':'var(--orange)' };
+  const trendBadge = showTrend && weekData.trend
+    ? `<span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${trendColors[weekData.trend]};margin-left:6px;box-shadow:0 0 5px ${trendColors[weekData.trend]};" title="${weekData.trend}"></span>`
+    : '';
+
+  // Panneau annonces retiré des colonnes — désormais dans le bloc dédié
+  const ecoPanel = '';
+
+  return `
+  <div class="week-col">
+    <div class="week-header">
+      <span class="week-num">${wkMeta.num}${trendBadge}</span>
+      <span class="week-dates">${wkMeta.dates}</span>
+    </div>
+    <div class="week-body">
+      ${ecoPanel}
+      ${getImgLabels(tfId).map((lbl,imgIdx) => renderImgSlot(tfId, weekIdx, imgIdx, lbl, weekData.imgs[imgIdx])).join('')}
+      ${trendBtns}
+      <textarea class="note-textarea" placeholder="Note rapide S${weekIdx+1}..." rows="2" style="margin-top:4px;font-size:0.78rem;"
+        onchange="saveWeekNote('${tfId}',${weekIdx},this.value)">${weekData.note||''}</textarea>
+    </div>
+  </div>`;
+}
+
+function renderImgSlot(tfId, weekIdx, imgIdx, label, src) {
+  const hasImg = !!src;
+  const slotId = `slot-${tfId}-${weekIdx}-${imgIdx}`;
+  return `
+  <div class="img-slot-wrap">
+    <div class="img-slot-label">
+      ${label}
+      ${hasImg ? `<span onclick="clearSlot('${tfId}',${weekIdx},${imgIdx})">✕ Supprimer</span>` : ''}
+    </div>
+    <div class="img-slot" id="${slotId}" ${!hasImg?'':''}>
+      ${hasImg
+        ? `<img src="${src}" onclick="openModal('${src}','${currentPair} · ${document.getElementById('selMonth').options[document.getElementById('selMonth').selectedIndex].text} · S${weekIdx+1} · ${label}')" style="cursor:zoom-in;">`
+        : `<div class="slot-ph"><div class="slot-ph-icon">📷</div><div class="slot-ph-txt">Ajouter screenshot</div></div>`
+      }
+      ${hasImg ? `<button class="del-img has-img" onclick="clearSlot('${tfId}',${weekIdx},${imgIdx})">✕</button>` : ''}
+      ${!hasImg ? `<input type="file" accept="image/*" onchange="uploadSlot(this,'${tfId}',${weekIdx},${imgIdx})">` : ''}
+    </div>
+  </div>`;
+}
+
+// ────────────────────────────────────────────────
+// VIEW SWITCHING
+// ────────────────────────────────────────────────
+let currentView = 'journal';
+
+function switchView(view) {
+  currentView = view;
+  document.getElementById('tab-journal').classList.toggle('active', view === 'journal');
+  document.getElementById('tab-dashboard').classList.toggle('active', view === 'dashboard');
+  document.getElementById('dashboardContent').style.display = view === 'dashboard' ? 'block' : 'none';
+  document.querySelector('.pair-tabs').style.display = view === 'journal' ? 'flex' : 'none';
+  document.getElementById('analysisContent').style.display = view === 'journal' ? 'block' : 'none';
+  if (view === 'dashboard') renderDashboard();
+}
+
+async function renderDashboard() {
+  const month = document.getElementById('selMonth').value;
+  const sentMap = { 'HAUSSIER':'db-bull','BAISSIER':'db-bear','NEUTRE':'db-neut','EN ATTENTE':'db-wait' };
+
+  // Load all pairs for this month
+  const allData = {};
+  for (const pair of PAIRS) {
+    const key = `monthly_${month}_${pair.replace('/','_')}`;
+    if (data[key]) { allData[pair] = data[key]; continue; }
+    try {
+      const snap = await getDoc(doc(db, 'analyses', key));
+      if (snap.exists()) { data[key] = snap.data(); allData[pair] = data[key]; }
+      else allData[pair] = null;
+    } catch(e) { allData[pair] = null; }
+  }
+
+  const tfCols = TFS.map(tf => `<th>${tf.label}</th>`).join('');
+  const rows = PAIRS.map(pair => {
+    const entry = allData[pair];
+    const globalSent = entry?.sentiment || '';
+    const globalCls = sentMap[globalSent] || '';
+    const tfCells = TFS.map(tf => {
+      const s = entry?.tfs?.[tf.id]?.sentiment || '';
+      if (!s) return `<td><span class="db-empty">—</span></td>`;
+      return `<td><span class="dash-badge ${sentMap[s]||''}">${s}</span></td>`;
+    }).join('');
+    return `<tr>
+      <td>${pair}${globalSent ? ` <span class="dash-badge ${globalCls}" style="margin-left:6px;font-size:0.6rem;">${globalSent}</span>` : ''}</td>
+      ${tfCells}
+    </tr>`;
+  }).join('');
+
+  // Count sentiments across all pairs
+  const counts = { 'HAUSSIER':0,'BAISSIER':0,'NEUTRE':0,'EN ATTENTE':0 };
+  PAIRS.forEach(p => {
+    const e = allData[p];
+    if (e?.sentiment) counts[e.sentiment] = (counts[e.sentiment]||0) + 1;
+  });
+  const countHtml = Object.entries(counts).filter(([,v])=>v>0).map(([k,v])=>
+    `<span class="dash-badge ${sentMap[k]}" style="margin-right:6px;">${v}× ${k}</span>`).join('');
+
+  const opts = document.getElementById('selMonth').options;
+  let mLabel = month;
+  for (let o of opts) if (o.value === month) mLabel = o.text;
+
+  document.getElementById('dashboardContent').innerHTML = `
+    <div class="dashboard-wrap">
+      <div class="dashboard-title">📊 SYNTHÈSE DES BIAIS — ${mLabel}
+        <div style="margin-top:8px;font-size:0.75rem;font-weight:400;">${countHtml || '<span style="color:var(--silver);font-size:0.75rem;">Aucun biais défini ce mois</span>'}</div>
+      </div>
+      <table class="dash-table">
+        <thead><tr><th>Paire</th>${tfCols}</tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>
+  `;
+}
+
+// ────────────────────────────────────────────────
+// PERFORMANCE
+// ────────────────────────────────────────────────
+let trades = JSON.parse(localStorage.getItem('fx_trades') || '[]');
+
+function saveTrades() { localStorage.setItem('fx_trades', JSON.stringify(trades)); }
+
+function openPerfModal() {
+  document.getElementById('perfModal').classList.add('open');
+  renderPerfModal();
+}
+function closePerfModal() { document.getElementById('perfModal').classList.remove('open'); }
+
+function addTradeRow() {
+  trades.push({ date: new Date().toISOString().slice(0,10), pair: currentPair, dir: 'LONG', rr: '2', result: 'WIN', realized: '2', note: '' });
+  saveTrades();
+  renderPerfModal();
+}
+
+function deleteTrade(idx) {
+  trades.splice(idx, 1);
+  saveTrades();
+  renderPerfModal();
+}
+
+function updateTrade(idx, field, val) {
+  trades[idx][field] = val;
+  saveTrades();
+  renderPerfStats();
+  renderPerfChart();
+}
+
+function renderPerfModal() {
+  renderPerfStats();
+  renderPerfChart();
+  const tbody = document.getElementById('perfTableBody');
+  tbody.innerHTML = trades.map((t, i) => `
+    <tr>
+      <td><input type="date" value="${t.date}" onchange="updateTrade(${i},'date',this.value)"></td>
+      <td><select onchange="updateTrade(${i},'pair',this.value)">
+        ${PAIRS.map(p=>`<option ${t.pair===p?'selected':''}>${p}</option>`).join('')}
+      </select></td>
+      <td><select onchange="updateTrade(${i},'dir',this.value)">
+        ${['LONG','SHORT'].map(d=>`<option ${t.dir===d?'selected':''}>${d}</option>`).join('')}
+      </select></td>
+      <td><input type="number" step="0.1" value="${t.rr}" style="width:60px;" onchange="updateTrade(${i},'rr',this.value)"></td>
+      <td><select onchange="updateTrade(${i},'result',this.value)">
+        ${['WIN','LOSS','BE'].map(r=>`<option ${t.result===r?'selected':''}>${r}</option>`).join('')}
+      </select></td>
+      <td><input type="number" step="0.1" value="${t.realized}" style="width:60px;" onchange="updateTrade(${i},'realized',this.value)"></td>
+      <td><input type="text" value="${t.note||''}" placeholder="Note..." onchange="updateTrade(${i},'note',this.value)"></td>
+      <td><button class="perf-del" onclick="deleteTrade(${i})">✕</button></td>
+    </tr>`).join('') || `<tr><td colspan="8" style="text-align:center;color:var(--silver);padding:20px;font-size:0.8rem;">Aucun trade enregistré — clique sur "+ Ajouter un trade"</td></tr>`;
+}
+
+function renderPerfStats() {
+  const wins = trades.filter(t=>t.result==='WIN').length;
+  const losses = trades.filter(t=>t.result==='LOSS').length;
+  const be = trades.filter(t=>t.result==='BE').length;
+  const total = trades.length;
+  const wr = total ? Math.round(wins/total*100) : 0;
+  const totalR = trades.reduce((s,t) => {
+    const r = parseFloat(t.realized)||0;
+    return s + (t.result==='LOSS' ? -r : t.result==='WIN' ? r : 0);
+  }, 0);
+  document.getElementById('perfStats').innerHTML = `
+    <div class="perf-stat"><div class="perf-stat-val" style="color:var(--gold)">${total}</div><div class="perf-stat-lbl">Trades</div></div>
+    <div class="perf-stat"><div class="perf-stat-val perf-win">${wins}</div><div class="perf-stat-lbl">Wins</div></div>
+    <div class="perf-stat"><div class="perf-stat-val perf-lose">${losses}</div><div class="perf-stat-lbl">Losses</div></div>
+    <div class="perf-stat"><div class="perf-stat-val" style="color:var(--silver)">${be}</div><div class="perf-stat-lbl">Break-even</div></div>
+    <div class="perf-stat"><div class="perf-stat-val" style="color:${wr>=50?'var(--green)':'var(--red)'}">${wr}%</div><div class="perf-stat-lbl">Win Rate</div></div>
+    <div class="perf-stat"><div class="perf-stat-val" style="color:${totalR>=0?'var(--green)':'var(--red)'}">${totalR>=0?'+':''}${totalR.toFixed(1)}R</div><div class="perf-stat-lbl">Total R</div></div>
+  `;
+}
+
+function renderPerfChart() {
+  if (!trades.length) { document.getElementById('perfChartWrap').innerHTML = ''; return; }
+  // Cumulative R chart
+  let cum = 0;
+  const points = [0, ...trades.map(t => {
+    const r = parseFloat(t.realized)||0;
+    cum += t.result==='LOSS' ? -r : t.result==='WIN' ? r : 0;
+    return cum;
+  })];
+  const maxAbs = Math.max(1, ...points.map(Math.abs));
+  const bars = points.slice(1).map((val, i) => {
+    const prev = points[i];
+    const delta = val - prev;
+    const pct = Math.abs(delta) / maxAbs * 80;
+    const pos = delta >= 0;
+    return `<div class="perf-bar-wrap">
+      <div class="perf-bar-val" style="color:${val>=0?'var(--green)':'var(--red)'};font-size:0.58rem;">${val>=0?'+':''}${val.toFixed(1)}R</div>
+      <div class="perf-bar ${pos?'pos':'neg'}" style="height:${Math.max(4,pct)}px;"></div>
+      <div class="perf-bar-lbl">${trades[i].pair.replace('/','')}</div>
+    </div>`;
+  }).join('');
+  document.getElementById('perfChartWrap').innerHTML = `
+    <div class="perf-chart-title">Courbe de performance (R cumulé)</div>
+    <div class="perf-bars">${bars}</div>`;
+}
+
+// ────────────────────────────────────────────────
+function toggleTF(id) {
+  const body   = document.getElementById(`body-${id}`);
+  const toggle = document.getElementById(`toggle-${id}`);
+  if (!body) return;
+  body.classList.toggle('collapsed');
+  toggle.classList.toggle('open');
+}
+
+function setSentiment(tfId, value, btn) {
+  const entry = getEntry();
+  if (tfId === 'global') {
+    entry.sentiment = value;
+    document.getElementById('globalSentimentDisplay').innerHTML = renderSentimentBadge(value);
+  } else {
+    entry.tfs[tfId].sentiment = value;
+  }
+  // Update button states in that row
+  const parent = btn.closest('.sentiment-row');
+  parent.querySelectorAll('.sent-btn').forEach(b => b.classList.remove('sel'));
+  btn.classList.add('sel');
+  // Update summary strip
+  renderSummaryStrip(tfId);
+  scheduleAutoSave();
+}
+
+function trendCounter(tfd) {
+  const counts = {};
+  tfd.weeks.forEach(w => { if (w.trend) counts[w.trend] = (counts[w.trend]||0) + 1; });
+  if (!Object.keys(counts).length) return '';
+  return Object.entries(counts).map(([k,v]) => `${v}× ${k}`).join(' · ');
+}
+
+function renderSummaryStrip(tfId) {
+  const entry = getEntry();
+  const tfd = entry.tfs[tfId];
+  if (!tfd) return;
+  const filledImgs = tfd.weeks.reduce((s,w)=>s+w.imgs.filter(Boolean).length,0);
+  const totalImgs = 4 * getImgCount(tfId);
+  const pct = Math.round(filledImgs/totalImgs*100);
+  const tc = trendCounter(tfd);
+  const strip = document.querySelector(`#section-${tfId} .summary-strip`);
+  if (strip) strip.innerHTML = `
+    <span class="strip-item">Biais : <strong>${tfd.sentiment||'—'}</strong></span>
+    <span class="strip-item">·</span>
+    <span class="strip-item">Screenshots : <strong>${filledImgs}/${totalImgs}</strong></span>
+    <span class="strip-item">·</span>
+    <span class="strip-item">Complétion : <strong>${pct}%</strong></span>
+    ${tc ? `<span class="strip-item">·</span><span class="strip-item">Tendances : <strong>${tc}</strong></span>` : ''}
+  `;
+  // Update progress bar
+  const bar = document.querySelector(`#section-${tfId} .tf-progress-bar`);
+  if (bar) bar.style.width = pct + '%';
+}
+
+function saveNote(scope, field, value) {
+  const entry = getEntry();
+  entry.notes[field] = value;
+  scheduleAutoSave();
+}
+
+function saveTFNote(tfId, field, value) {
+  const entry = getEntry();
+  if (entry.tfs[tfId]) entry.tfs[tfId].notes[field] = value;
+  scheduleAutoSave();
+}
+
+function saveWeekNote(tfId, weekIdx, value) {
+  const entry = getEntry();
+  if (entry.tfs[tfId]) entry.tfs[tfId].weeks[weekIdx].note = value;
+  scheduleAutoSave();
+}
+
+function setWeekTrend(tfId, weekIdx, value, btn) {
+  const entry = getEntry();
+  if (!entry.tfs[tfId]) return;
+  const week = entry.tfs[tfId].weeks[weekIdx];
+  week.trend = week.trend === value ? '' : value;
+
+  // Mettre à jour les boutons
+  const row = btn.closest('.week-trend-row');
+  row.querySelectorAll('.week-trend-btn').forEach(b => b.classList.remove('wton'));
+  if (week.trend) btn.classList.add('wton');
+
+  // Mettre à jour le badge dans le header de la semaine
+  const weekCol = row.closest('.week-col');
+  const weekNum = weekCol.querySelector('.week-num');
+  const existingDot = weekNum.querySelector('.trend-dot');
+  if (existingDot) existingDot.remove();
+  if (week.trend) {
+    const colors = { 'HAUSSIÈRE':'var(--green)','BAISSIÈRE':'var(--red)','NEUTRE':'var(--blue)','ATTENTE':'var(--orange)' };
+    const dot = document.createElement('span');
+    dot.className = 'trend-dot';
+    dot.style.cssText = `display:inline-block;width:9px;height:9px;border-radius:50%;background:${colors[week.trend]};margin-left:6px;box-shadow:0 0 5px ${colors[week.trend]};vertical-align:middle;`;
+    dot.title = week.trend;
+    weekNum.appendChild(dot);
+  }
+
+  // Mettre à jour le compteur dans le summary strip
+  renderSummaryStrip(tfId);
+  scheduleAutoSave();
+}
+
+async function uploadSlot(input, tfId, weekIdx, imgIdx) {
+  const file = input.files[0];
+  if (!file) return;
+  // Compress image before saving
+  const compressed = await compressImage(file, 600, 0.5);
+  const entry = getEntry();
+  entry.tfs[tfId].weeks[weekIdx].imgs[imgIdx] = compressed;
+  await saveData();
+  renderAnalysis();
+}
+
+function compressImage(file, maxWidth, quality) {
+  return new Promise((resolve) => {
+    const reader = new FileReader();
+    reader.onload = e => {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        let w = img.width, h = img.height;
+        if (w > maxWidth) { h = Math.round(h * maxWidth / w); w = maxWidth; }
+        canvas.width = w; canvas.height = h;
+        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+        resolve(canvas.toDataURL('image/jpeg', quality));
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+async function clearSlot(tfId, weekIdx, imgIdx) {
+  const entry = getEntry();
+  entry.tfs[tfId].weeks[weekIdx].imgs[imgIdx] = '';
+  await saveData();
+  renderAnalysis();
+}
+
+function openModal(src, info) {
+  document.getElementById('imgModalEl').src = src;
+  document.getElementById('imgModalInfo').textContent = info;
+  document.getElementById('imgModal').classList.add('open');
+}
+function closeModal() { document.getElementById('imgModal').classList.remove('open'); }
+
+function exportData() {
+  const key = storageKey();
+  const entry = data[key];
+  if (!entry) { alert('Aucune donnée à exporter pour ce mois/paire.'); return; }
+  // Build a text summary
+  let txt = `JOURNAL D'ANALYSE — ${currentPair} — ${monthLabel()}\n${'='.repeat(60)}\n\n`;
+  txt += `BIAIS GLOBAL : ${entry.sentiment || '—'}\n`;
+  txt += `CONTEXTE : ${entry.notes.trend || '—'}\n`;
+  txt += `NIVEAUX CLÉS : ${entry.notes.levels || '—'}\n\n`;
+  TFS.forEach(tf => {
+    const tfd = entry.tfs[tf.id];
+    txt += `${tf.label}\n${'-'.repeat(30)}\n`;
+    txt += `Biais : ${tfd.sentiment||'—'}\n`;
+    Object.entries(tfd.notes).forEach(([k,v]) => { if(v) txt += `${k} : ${v}\n`; });
+    tfd.weeks.forEach((w,wi) => {
+      const imgs = w.imgs.filter(Boolean).length;
+      txt += `  S${wi+1} : ${imgs} image${imgs!==1?'s':''} · ${w.note||''}\n`;
+    });
+    txt += '\n';
+  });
+  const blob = new Blob([txt], {type:'text/plain'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `Analyse_${currentPair.replace('/','')}_${currentMonth}.txt`;
+  a.click();
+}
+
+// ────────────────────────────────────────────────
+// INIT
+// ────────────────────────────────────────────────
+(async () => {
+  // Détecter et appliquer le mois actuel dans le sélecteur
+  const detected = detectCurrentMonth();
+  const sel = document.getElementById('selMonth');
+  let found = false;
+  for (let o of sel.options) {
+    if (o.value === detected) { o.selected = true; found = true; break; }
+  }
+  if (!found) sel.options[sel.options.length - 1].selected = true;
+  currentMonth = sel.value;
+  await loadData();
+})();
+
+// Expose to window
+window.saveData = saveData;
+window.loadData = loadData;
+window.selectPair = selectPair;
+window.selectPairFromHeader = selectPairFromHeader;
+window.saveNote = saveNote;
+window.saveTFNote = saveTFNote;
+window.saveWeekNote = saveWeekNote;
+window.setWeekTrend = setWeekTrend;
+window.setSentiment = setSentiment;
+window.uploadSlot = uploadSlot;
+window.clearSlot = clearSlot;
+window.openModal = openModal;
+window.closeModal = closeModal;
+window.exportData = exportData;
+window.switchView = switchView;
+window.openPerfModal = openPerfModal;
+window.closePerfModal = closePerfModal;
+window.addTradeRow = addTradeRow;
+window.deleteTrade = deleteTrade;
+window.updateTrade = updateTrade;
+window.selectEcoWeek = selectEcoWeek;
+window.saveEcoResult = saveEcoResult;
+window.toggleTF = toggleTF;
+</script>
+</body>
+</html>
